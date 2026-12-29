@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와니 스튜디오 | 사진가가 직접 만든 업무 도구</title>
+<meta name="description" content="돌스냅·가족 사진을 찍는 와니파파가 AI로 직접 만든 사진가용 업무 도구 모음. 릴스 자동 편집, 블로그 레퍼런스, 태블릿 스트림덱, 업무 작업실까지.">
+<meta property="og:title" content="와니 스튜디오"><meta property="og:description" content="사진가가 직접 만든 업무 도구 모음">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#161617);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--blue:light-dark(#0071e3,#2997ff);--glass:light-dark(rgba(251,251,253,.82),rgba(22,22,23,.82))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+p{margin:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.w{max-width:1120px;margin:0 auto;padding-inline:22px}
+img{max-width:100%}
+.logo{height:20px;width:auto;display:block}
+.lw{display:none}
+@media(prefers-color-scheme:dark){.lb{display:none}.lw{display:block}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+nav .w{display:flex;align-items:center;gap:22px;height:54px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav .brand span{font-size:15px;color:var(--dim);font-weight:500}
+nav .lk{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .lk a{color:var(--ink);opacity:.8;font-size:14px;padding:8px 10px;white-space:nowrap;text-decoration:none}nav .lk a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:980px;padding:10px 20px;min-height:44px;background:var(--blue);color:#fff;font-weight:600;white-space:nowrap;border:0;cursor:pointer;text-decoration:none!important}
+.pill.ghost{background:none;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+@media(max-width:720px){nav .lk{display:none}nav .w{justify-content:space-between}}
+
+#hero{padding:clamp(40px,7vw,88px) 0 clamp(28px,4vw,48px)}
+#hero .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){#hero .grid{grid-template-columns:minmax(0,1fr)}}
+.big{border-radius:32px;padding:clamp(28px,4vw,52px);background:light-dark(linear-gradient(160deg,#eef3ff,#f5f5f7 60%),linear-gradient(160deg,#0b1a33,#161617 60%));display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:360px}
+.big .tag{align-self:flex-start;font-size:14px;font-weight:600;color:var(--blue);background:var(--card);padding:6px 12px;border-radius:980px}
+.big h1{font-size:clamp(42px,6.4vw,78px)}
+.big p{font-size:clamp(18px,2vw,21px);color:var(--dim);max-width:30ch;font-weight:500;line-height:1.4}
+.big .cta{display:flex;gap:12px;flex-wrap:wrap}
+.me{border-radius:32px;background:var(--alt);padding:28px;display:flex;flex-direction:column;gap:18px}
+.me .icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:6px 0}
+.me h2{font-size:26px}
+.me p{color:var(--dim)}
+.me .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;font-size:15px;font-weight:600}
+.ico{width:100%;aspect-ratio:1;border-radius:23%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(0,0,0,.45)}
+.ico svg{width:48%;height:48%}
+
+#find{margin-top:20px;background:var(--alt);border-radius:24px;padding:22px clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 28px;align-items:center}
+@media(max-width:860px){#find{grid-template-columns:minmax(0,1fr)}}
+#find p{color:var(--dim);font-size:16px}
+.search{display:flex;gap:8px;background:var(--card);border-radius:14px;padding:6px 6px 6px 16px;align-items:center}
+.search input{flex:1;border:0;background:none;font-size:17px;min-height:44px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px;align-items:center}
+.chips span{color:var(--dim)}
+.chips button{border:0;background:var(--card);border-radius:980px;padding:7px 13px;cursor:pointer;min-height:36px}
+
+section.sec{padding:clamp(56px,8vw,100px) 0}
+section.alt{background:var(--alt)}
+.sec h2{font-size:clamp(30px,4.2vw,48px);max-width:20ch}
+.sec .lead{font-size:clamp(18px,2vw,20px);color:var(--dim);margin-top:12px;max-width:46ch;font-weight:500}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+
+#feat .box{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border-radius:32px;padding:clamp(24px,4vw,48px)}
+@media(max-width:860px){#feat .box{grid-template-columns:minmax(0,1fr)}}
+#feat h3{font-size:clamp(28px,3.4vw,40px);margin:10px 0 14px}
+#feat ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+#feat li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}
+#feat li::before{content:'';width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10l3 3 5-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");margin-top:3px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:light-dark(#e8f0fe,#0b2545);padding:5px 11px;border-radius:980px}
+.tab{background:#000;border-radius:28px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.tab .scr{background:#000;border-radius:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;aspect-ratio:16/10;padding:10px;color:#f5f5f7;font-size:11px}
+.tab .rail{display:grid;align-content:start;gap:8px}.tab .rail i{display:block;aspect-ratio:1;border-radius:10px;background:#2c2c2e}.tab .rail i:first-child{background:#3a3a3c}
+.tab .main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:8px;align-content:start}
+.tab .c{background:#1c1c1e;border-radius:12px;padding:10px;display:grid;gap:6px;justify-items:start}
+.tab .c b{font-size:12px}.tab .c.w2{grid-column:span 3;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tab .r{width:44px;height:44px;border-radius:50%;border:6px solid #3a3a3c;border-top-color:var(--k,#30d158);border-right-color:var(--k,#30d158)}
+.tab .row{background:#2c2c2e;border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.tab .keys{grid-column:span 3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tab .keys span{background:#2c2c2e;border-radius:9px;aspect-ratio:1.4;display:grid;place-items:center;font-weight:600;font-size:10px}
+.tab .keys .g{background:#0b3d20}.tab .keys .x{background:#4a1512}.tab .keys .o{background:#4a3005}.tab .keys .b{background:#0a3a6b}
+
+#top ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:960px){#top ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#top ol{grid-template-columns:minmax(0,1fr)}}
+#top li button{width:100%;height:100%;text-align:left;border:0;background:var(--card);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start;cursor:pointer}
+#top li .ico{width:56px}
+#top li em{font-style:normal;font-size:14px;color:var(--dim);font-weight:600}
+#top li b{font-size:18px;display:block}#top li small{font-size:15px;color:var(--dim)}
+
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:light-dark(#e8e8ed,#2c2c2e);margin-top:30px;overflow-x:auto;width:max-content;max-width:100%}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;font-size:15px;min-height:38px;white-space:nowrap;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.card{border:0;text-align:left;background:var(--alt);border-radius:22px;padding:22px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;cursor:pointer;width:100%}
+section.alt .card{background:var(--card)}
+.card .ico{width:52px}
+.card .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.card b{font-size:18px}.card p{color:var(--dim);font-size:15px}
+.card .meta{font-size:13px;color:var(--dim);margin-top:10px}
+.kind{font-size:12px;font-weight:600;padding:3px 9px;border-radius:980px;background:light-dark(#e8e8ed,#2c2c2e);color:var(--dim)}
+.kind.new{background:#ff3b30;color:#fff}
+#empty{display:none;color:var(--dim);margin-top:24px}
+
+#service .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:860px){#service .cols{grid-template-columns:minmax(0,1fr)}}
+#service .col{background:var(--card);border-radius:24px;padding:28px}
+#service .col h3{font-size:22px;margin-bottom:8px}#service .col p{color:var(--dim)}
+#ask{margin-top:16px;background:var(--card);border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#ask h3{font-size:clamp(24px,3vw,32px)}#ask p{color:var(--dim);margin-top:6px}
+
+footer{padding:28px 0 48px;font-size:13px;color:var(--dim)}
+footer .w{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:24px;width:min(560px,94vw);max-height:88vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.38);backdrop-filter:blur(6px)}
+dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(20px);opacity:0}}
+.sh{padding:30px 28px 26px;display:grid;gap:16px}
+.sh .top{display:flex;gap:16px;align-items:center}.sh .top .ico{width:68px;flex:none}
+.sh h3{font-size:26px}.sh .meta{color:var(--dim);font-size:14px;margin-top:4px}
+.sh ul{margin:0;padding-left:20px;color:var(--dim)}.sh li{margin-bottom:4px}
+.sh .acts{display:grid;gap:8px}
+.sh .acts a,.sh .acts button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:14px;font-size:17px;font-weight:600;border:0;cursor:pointer;text-decoration:none}
+.sh .p{background:var(--blue);color:#fff}.sh .s{background:var(--alt);color:var(--blue)}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--alt);color:var(--dim);font-size:19px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:rgba(29,29,31,.94);color:#fff;padding:11px 20px;border-radius:980px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<nav><div class="w">
+<a class="brand" href="#"><img class="logo lb" src="assets/logo_black.svg" alt="와니파파"><img class="logo lw" src="assets/logo_white.svg" alt="와니파파"><span>스튜디오</span></a>
+<div class="lk"><a href="#feat">대표 도구</a><a href="#top">많이 쓰는 것</a><a href="#all">전체 도구</a><a href="#service">만들어 드려요</a></div>
+<a class="pill" href="#ask" style="min-height:36px;padding:7px 16px;font-size:14px">문의하기</a>
+</div></nav>
+
+<header id="hero" class="w">
+<div class="grid">
+  <div class="big">
+    <span class="tag">사진가가 직접 만든 업무 도구</span>
+    <div><h1>찍는 일 말고는,<br>AI에게.</h1></div>
+    <p>보정 셀렉, 릴스 편집, 블로그 후기, 고객 관리까지. 돌스냅을 찍으며 불편했던 일을 하나씩 도구로 만들었어요.</p>
+    <div class="cta"><a class="pill" href="#all">도구 둘러보기</a><a class="pill ghost" href="#service">우리 가게용으로 만들기</a></div>
+  </div>
+  <aside class="me">
+    <div class="icons" id="meIcons"></div>
+    <div><h2>와니파파</h2><p style="margin-top:6px">가장 행복한 순간을 담는 돌스냅·가족 사진가. 촬영이 끝난 뒤의 일은 Claude와 함께 자동으로 굴립니다.</p></div>
+    <div class="links"><a href="https://wanipapa.com" rel="noopener">wanipapa.com</a><a href="https://blog.naver.com/kimmy3366" rel="noopener">네이버 블로그</a><span style="color:var(--dim)">카카오톡 WANIPAPA</span></div>
+  </aside>
+</div>
+<div id="find">
+  <p>사진관·스튜디오·1인 사업자가 바로 쓸 수 있게 정리했어요. 필요한 일을 검색해 보세요.</p>
+  <div>
+    <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="예: 릴스, 블로그, 라이트룸" aria-label="도구 찾기"><button class="pill" type="submit" style="min-height:40px">찾기</button></form>
+    <div class="chips" id="chips"><span>많이 찾는 말</span></div>
+  </div>
+</div>
+</header>
+
+<section class="sec alt" id="feat"><div class="w">
+<h2>대표 도구, 와니 스트림덱.</h2>
+<p class="lead">책상 옆 갤럭시탭이 작업 리모컨이 돼요. 라이트룸 셀렉부터 오늘 자동화 현황까지 손끝으로.</p>
+<div class="box">
+  <div>
+    <span class="badge">Windows · 갤럭시탭</span>
+    <h3>탭 하나로 보정하고, 확인하고, 엽니다.</h3>
+    <ul>
+      <li>픽·제외·별점·현상·설정 복사까지 라이트룸 단축키를 큰 버튼으로</li>
+      <li>Claude·ChatGPT 사용량과 오늘 릴스·블로그 자동화 진행을 한눈에</li>
+      <li>오늘 결과 폴더, 라이트룸·포토샵·캡컷을 바로 열기</li>
+      <li>설치는 PC에 파이썬 파일 하나. 같은 와이파이에서만, 연결 코드로만 움직여요</li>
+    </ul>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="pill" type="button" data-open="stream-deck">자세히 보기</button></div>
+  </div>
+  <div class="tab" aria-label="와니 스트림덱 화면 예시"><div class="scr">
+    <div class="rail"><i></i><i></i><i></i><i></i></div>
+    <div class="main">
+      <div class="c"><b>Claude</b><div class="r" style="--k:#30d158"></div></div>
+      <div class="c"><b>ChatGPT</b><div class="r" style="--k:#ff9f0a"></div></div>
+      <div class="c"><b>Gemini</b><div class="r" style="--k:#3a3a3c"></div></div>
+      <div class="c w2"><div class="row"><div class="r" style="--k:#0a84ff;width:30px;height:30px;border-width:4px"></div><b>릴스 20/20</b></div><div class="row"><div class="r" style="--k:#bf5af2;width:30px;height:30px;border-width:4px"></div><b>블로그 2/2</b></div></div>
+      <div class="keys"><span class="g">픽</span><span class="x">제외</span><span>이전</span><span>다음</span><span class="o">★★★</span><span class="b">현상</span></div>
+    </div>
+  </div></div>
+</div>
+<p style="color:var(--dim);font-size:14px;margin-top:12px">화면은 실제 구성을 단순하게 그린 예시예요.</p>
+</div></section>
+
+<section class="sec" id="top"><div class="w">
+<div class="hd"><div><h2>처음이라면, 이 다섯 가지부터.</h2><p class="lead">매일 실제로 쓰고 있는 순서예요.</p></div><a href="#all">전체 보기</a></div>
+<ol id="topList"></ol>
+</div></section>
+
+<section class="sec alt" id="all"><div class="w">
+<h2>전체 도구.</h2>
+<p class="lead">일별로 골라 보세요. 누르면 소개가 먼저 열려요.</p>
+<div class="seg" id="seg" role="toolbar" aria-label="분야 고르기"></div>
+<div id="cards"></div>
+<p id="empty">찾는 도구가 없어요. 아래 ‘이런 것도 되나요?’로 알려 주시면 만들어 볼게요.</p>
+</div></section>
+
+<section class="sec" id="service"><div class="w">
+<h2>우리 가게용으로, 만들어 드려요.</h2>
+<p class="lead">여기 있는 도구는 제 촬영 일에 맞춘 거예요. 업종이 달라도 같은 방식으로 맞춰 만들 수 있어요.</p>
+<div class="cols">
+  <div class="col"><h3>업무 작업실</h3><p>문의부터 촬영·보정·납품·수금까지 한 화면에. 인테리어 업체용 작업실을 실제로 만들어 운영 중이에요.</p></div>
+  <div class="col"><h3>매일 도는 자동화</h3><p>정해진 시간에 영상 편집, 사진 고르기, 글감 준비가 알아서. 결과는 바탕화면 폴더에 쌓여요.</p></div>
+  <div class="col"><h3>태블릿 스트림덱</h3><p>자주 쓰는 프로그램 단축키와 오늘 현황을 태블릿 버튼으로. 쓰는 프로그램에 맞춰 버튼을 짜 드려요.</p></div>
+</div>
+<div id="ask"><div><h3>이런 것도 되나요?</h3><p>불편한 일을 적어 보내 주세요. 만들 수 있는지 먼저 알려 드릴게요.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill" type="button" id="kakao">카카오톡 아이디 복사</button><a class="pill ghost" href="https://blog.naver.com/kimmy3366" rel="noopener">블로그에 댓글 남기기</a></div></div>
+</div></section>
+
+<footer><div class="w"><span>© 와니파파스냅 · 와니 스튜디오</span><span>도구 소개는 직접 써 보고 적었어요. 일부는 제 작업 환경에 맞춘 개인용이라 바로 내려받을 수 없어요.</span></div></footer>
+
+<dialog id="sheet"><button class="x" type="button" data-close aria-label="닫기">×</button><div class="sh" id="shc"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const C={work:{n:'업무 관리',g:['#ff9f0a','#ff6a00']},video:{n:'영상',g:['#64d2ff','#0a84ff']},blog:{n:'블로그·SNS',g:['#bf5af2','#7d3cf0']},photo:{n:'사진 보정',g:['#30d158','#0a9e4a']},ai:{n:'AI 활용',g:['#ffd60a','#ff9f0a']},fun:{n:'실험실',g:['#63e6be','#30b0c7']}};
+const I={tab:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 18h4"/>',film:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',img:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9.5" r="1.5"/>',sub:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4M13 14h4M7 11h10"/>',ruler:'<path d="M4 16L16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',at:'<circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.5 6.9"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',house:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',wave:'<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/>',pen:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',folder:'<path d="M3 7h7l2 2h9v10H3z"/>'};
+// 도구 목록: 새 도구는 여기 한 줄 추가
+const T=[
+{id:'stream-deck',t:'와니 스트림덱',c:'work',i:'tab',k:'Windows 앱',d:'2026.12.29',n:1,s:'갤럭시탭을 라이트룸·자동화 리모컨으로',l:['라이트룸 픽·제외·별점·현상·설정 복사·내보내기 버튼','Claude·ChatGPT 사용량, 오늘 릴스·블로그 자동화 진행 현황','오늘 결과 폴더와 자주 쓰는 프로그램 바로 열기','볼륨·음악·화면 캡처·녹화 버튼'],st:'개인 작업 환경용으로 만들어 쓰는 중. 같은 구성으로 만들어 드릴 수 있어요.',tags:['라이트룸','태블릿','단축키','사용량']},
+{id:'daily-reels',t:'매일 릴스 20편',c:'video',i:'film',k:'자동화',d:'2026.12.11',s:'고객 촬영 영상으로 세로 릴스를 매일 자동 편집',l:['매일 오전 10시, 10팀 × 작가편·일반편 20편','질문 → 해결 → 반전 → 결말 구조의 짧은 이야기','손글씨풍 자막, 슬로우, 로고 엔딩','결과는 날짜별 폴더에 MP4로'],st:'Claude Code 예약 작업으로 매일 돌아가요.',tags:['릴스','인스타','영상','자동화']},
+{id:'blog-ref',t:'블로그 레퍼런스 모으기',c:'blog',i:'link',k:'도구',d:'2026.12.29',n:1,s:'장소 이름만 말하면 내 후기 글을 카톡 메시지로',l:['돌잔치·칠순 장소 이름으로 내 네이버 블로그 후기를 최신순 검색','고객에게 보낼 카톡 메시지로 정리해 클립보드에 복사','상담 중 레퍼런스 보내는 시간을 줄여요'],st:'Claude Code 스킬로 쓰고 있어요.',tags:['블로그','카톡','상담','레퍼런스']},
+{id:'blog-photos',t:'블로그 사진 매일 2묶음',c:'blog',i:'img',k:'자동화',d:'2026.12.23',s:'휴대폰 사진에서 오늘 쓸 글감 사진을 골라 두기',l:['매일 오전 9시, 여행·리뷰 등 주제별 2묶음','얼굴 있는 사진은 따로 분리','글쓰기와 발행은 직접'],st:'Claude Code 예약 작업으로 매일 돌아가요.',tags:['블로그','사진','자동화']},
+{id:'caption',t:'자막 모션 스킬',c:'video',i:'sub',k:'스킬',d:'2026.12.21',s:'영상에 분위기 맞는 자막 모션을 입혀 MP4로',l:['말을 받아써서 자막 모션 42가지 중 어울리는 것으로','예능 자막 26가지와 효과음','릴스 9:16, 유튜브 16:9'],st:'Claude Code 스킬로 쓰고 있어요.',tags:['자막','릴스','영상']},
+{id:'office',t:'와니파파 작업실',c:'work',i:'cam',k:'웹앱',d:'2026.12.24',s:'고객 보정 단계부터 택배 발송까지 한 화면',l:['고객별 보정 단계와 요청사항','촬영 일정, 블로그·인스타 업로드 계획','택배 발송 엑셀과 안내 문자','구글 시트 기록'],st:'고객 정보가 들어 있어 공개하지 않아요. 같은 구조로 만들어 드릴 수 있어요.',tags:['고객관리','보정','일정']},
+{id:'ai-office',t:'AI 사무실',c:'ai',i:'bot',k:'웹앱',d:'2026.12.18',s:'셀렉·릴스·블로그·예약 AI 직원 칸반',l:['담당별 AI 직원 자리와 상태','업무 지시를 적으면 대기·작업 중·완료 카드로'],st:'개인용으로 쓰고 있어요.',tags:['AI','칸반','업무']},
+{id:'cmmm',t:'인테리어 업무 작업실',c:'work',i:'ruler',k:'웹앱',d:'2026.12.23',s:'다른 업종용으로 만든 첫 작업실 사례',l:['문의 → 실측 → 견적 → 계약 → 시공 → 하자','공정표, 자재 발주, 수금·지급, 현장일지','인스타 홍보까지 한 화면'],st:'인테리어 회사에 맞춰 만든 사례예요.',url:'https://claude.ai/artifact/9CFNjxKEmZ5UnoSvt1ZWEq',tags:['인테리어','견적','공정표']},
+{id:'threads',t:'스레드 글감 노트',c:'blog',i:'at',k:'문서',d:'2026.12.26',s:'스레드에 올릴 사진가 이야기 글감',l:['촬영 현장 이야기를 짧은 글감으로 모아 두기'],st:'개인용 문서예요.',tags:['스레드','글감','SNS']},
+{id:'homepage',t:'홈페이지 새 단장',c:'work',i:'house',k:'웹사이트',d:'2026.12.29',n:1,s:'wanipapa.com 사진·문의·후기 관리',l:['사진은 클라우드에, 관리 화면에서 사진·문의·후기 관리','장소별 후기 페이지로 검색 노출'],st:'와니파파스냅 홈페이지예요.',url:'https://wanipapa.com',tags:['홈페이지','후기','문의']},
+{id:'travel',t:'여행 브이로그 컷편집',c:'video',i:'film',k:'도구',d:'2026.12.29',s:'긴 여행 영상을 말과 장면 기준으로 자동 컷편집',l:['받아쓰기와 장면 감지로 컷 위치 찾기','자막 있는 본과 없는 본 함께','캡컷 초안으로 이어 편집'],st:'가족 영상용으로 쓰고 있어요.',tags:['브이로그','컷편집','영상']},
+{id:'beat',t:'나만의 비트 메이커',c:'fun',i:'wave',k:'웹앱',d:'2026.10.04',s:'버튼으로 비트를 만드는 음악 장난감',l:['릴스 배경음 실험용'],st:'재미로 만든 실험작이에요.',tags:['음악','비트']}];
+const TOP=['stream-deck','daily-reels','blog-ref','caption','office'];
+const CHIPS=['릴스','라이트룸','블로그','자동화','고객관리'];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(x,cls='')=>{const g=C[x.c].g;return `<div class="ico ${cls}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[x.i]}</svg></div>`};
+let cur='all',q='';
+$('meIcons').innerHTML=['stream-deck','daily-reels','blog-ref','caption','office','ai-office','homepage','cmmm'].map(id=>ico(T.find(x=>x.id===id))).join('');
+$('chips').innerHTML+=CHIPS.map(c=>`<button type="button" data-q="${c}">${c}</button>`).join('');
+$('topList').innerHTML=TOP.map((id,n)=>{const x=T.find(t=>t.id===id);return `<li><button type="button" data-open="${x.id}">${ico(x)}<em>${n+1}</em><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div></button></li>`}).join('');
+function draw(){
+  const cs=Object.entries(C).filter(([k])=>T.some(x=>x.c===k));
+  $('seg').innerHTML=`<button type="button" data-c="all" aria-pressed="${cur==='all'}">전체 ${T.length}</button>`+cs.map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${cur===k}">${v.n} ${T.filter(x=>x.c===k).length}</button>`).join('');
+  const w=q.toLowerCase(),L=T.filter(x=>(cur==='all'||x.c===cur)&&(!w||[x.t,x.s,...x.l,...x.tags].join(' ').toLowerCase().includes(w)));
+  $('cards').innerHTML=L.map(x=>`<button class="card" type="button" data-open="${x.id}">${ico(x)}<div><div class="t">${x.n?'<span class="kind new">NEW</span>':''}<span class="kind">${esc(x.k)}</span></div><b>${esc(x.t)}</b><p>${esc(x.s)}</p><p class="meta">${esc(C[x.c].n)} · ${esc(x.d)}</p></div></button>`).join('');
+  $('empty').style.display=L.length?'none':'block';
+}
+function open(id){
+  const x=T.find(t=>t.id===id);if(!x)return;
+  $('shc').innerHTML=`<div class="top">${ico(x)}<div><h3>${esc(x.t)}</h3><p class="meta">${esc(x.k)} · ${esc(C[x.c].n)} · ${esc(x.d)}</p></div></div>
+  <p>${esc(x.s)}</p><ul>${x.l.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p class="meta">${esc(x.st)}</p>
+  <div class="acts">${x.url?`<a class="p" href="${esc(x.url)}" rel="noopener">보러 가기</a>`:''}<button class="${x.url?'s':'p'}" type="button" data-kakao>이런 걸 만들고 싶어요</button><button class="s" type="button" data-share="${x.id}">링크 복사</button></div>`;
+  $('sheet').showModal();history.replaceState(null,'','#'+x.id);
+}
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1900)};
+const copy=async(v,m)=>{try{await navigator.clipboard.writeText(v);toast(m)}catch(e){toast(v)}};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')||e.target.tagName==='DIALOG'){$('sheet').close();return}
+  const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
+  const c=e.target.closest('[data-c]');if(c){cur=c.dataset.c;draw();return}
+  const h=e.target.closest('[data-q]');if(h){q=h.dataset.q;$('q').value=q;cur='all';draw();$('all').scrollIntoView();return}
+  if(e.target.closest('[data-kakao]')||e.target.closest('#kakao')){copy('WANIPAPA','카카오톡 아이디 WANIPAPA를 복사했어요');return}
+  const s=e.target.closest('[data-share]');if(s)copy(location.origin+location.pathname+'#'+s.dataset.share,'링크를 복사했어요');
+});
+$('sheet').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+$('sf').addEventListener('submit',e=>{e.preventDefault();q=$('q').value.trim();cur='all';draw();$('all').scrollIntoView()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+draw();
+const h=location.hash.slice(1);if(h&&T.some(x=>x.id===h))open(h);
+}
+</script>
+</body></html>
